@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Atmosphere | Real-Time Weather & AQI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="background-gradient"></div>
+  <main class="site">
+    <header class="hero">
+      <div class="brand">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 3V5M12 19V21M5.63604 5.63604L7.05025 7.05025M16.9497 16.9497L18.364 18.364M3 12H5M19 12H21M5.63604 18.364L7.05025 16.9497M16.9497 7.05025L18.364 5.63604M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h1>Atmosphere</h1>
+      </div>
+      <div class="search-container">
+        <div class="search-bar">
+          <button id="searchIconBtn" class="icon-btn" title="Search">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <input id="locationInput" type="search" placeholder="Search city..." autocomplete="off" />
+          <button id="locBtn" class="icon-btn" title="Use my location">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+          </button>
+        </div>
+        <button id="searchBtn" class="hidden">Search</button>
+      </div>
+    </header>
+
+    <div id="message" class="message" aria-live="assertive"></div>
+
+    <section id="result" class="content hidden" aria-live="polite">
+      <div class="main-card">
+        <div class="location-info">
+          <h2 id="placeName">—</h2>
+          <div id="updated" class="updated">Updated just now</div>
+        </div>
+
+        <div class="current-weather">
+          <div class="temp-container">
+            <span id="temperature" class="temp">--</span>
+            <span class="unit">°C</span>
+          </div>
+          <div class="condition-container">
+            <div id="weatherEmoji" class="weather-icon">☁️</div>
+            <div id="desc" class="condition-text">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-stats">
+        <div class="stat-card aqi-card" id="aqiCard">
+          <div class="stat-header">
+            <span class="stat-label">Air Quality</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h20M2 12l5-5m-5 5l5 5" />
+            </svg>
+          </div>
+          <div class="stat-value" id="aqiValue">--</div>
+          <div class="stat-desc" id="aqiDesc">--</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Wind</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+            </svg>
+          </div>
+          <div class="stat-value" id="wind">--</div>
+          <div class="stat-desc">km/h</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Humidity</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.74 9.94A6 6 0 1 1 12 2.69z" />
+            </svg>
+          </div>
+          <div class="stat-value" id="humidity">--</div>
+          <div class="stat-desc">%</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Precipitation</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="16" y1="13" x2="16" y2="21"></line>
+              <line x1="8" y1="13" x2="8" y2="21"></line>
+              <line x1="12" y1="15" x2="12" y2="23"></line>
+              <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>
+            </svg>
+          </div>
+          <div class="stat-value" id="precip">--</div>
+          <div class="stat-desc">mm</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">Pressure</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+            </svg>
+          </div>
+          <div class="stat-value" id="pressure">--</div>
+          <div class="stat-desc">hPa</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-label">UV Index</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <path
+                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+          </div>
+          <div class="stat-value" id="uvIndex">--</div>
+          <div class="stat-desc" id="uvDesc">--</div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Powered by Open-Meteo</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
